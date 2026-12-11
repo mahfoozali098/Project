@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Purchezo | Shop the Flow — Modern Online E-Commerce</title>
+  <meta name="description" content="Purchezo — curated modern essentials across Electronics, Fashion, Beauty, Home, Sports, and Accessories, powered by a Java REST backend." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Promo Ribbon -->
+  <div class="promo-bar">
+    <div class="container promo-inner">
+      <span>Complimentary express shipping on orders over <strong>$100</strong></span>
+      <span class="promo-sep">•</span>
+      <span>Use code <button class="coupon-pill" data-copy-coupon="FLOW10" title="Click to copy">FLOW10</button> for 10% off</span>
+      <span class="promo-sep hide-mobile">•</span>
+      <span class="hide-mobile">Powered by Java <span id="javaBadge">27</span> REST Backend</span>
+    </div>
+  </div>
+
+  <!-- Sticky Glass Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" data-nav="home">
+        <span class="brand-mark">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+        </span>
+        <span>
+          <strong class="brand-title">Purchezo</strong>
+          <small class="brand-sub">Shop the Flow</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-nav="home">Home</a>
+        <a href="#shop" class="nav-link" data-nav="shop">Shop Catalog</a>
+        <a href="#track" class="nav-link" data-nav="track">Track Order</a>
+        <a href="#about" class="nav-link" data-nav="about">About & Contact</a>
+        <a href="#admin" class="nav-link nav-admin" data-nav="admin">Admin Studio</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="headerSearchBtn" title="Search products" aria-label="Search products">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="wishlistFilterBtn" title="Saved wishlist" aria-label="Saved wishlist">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="badge" id="wishlistBadge" hidden>0</span>
+        </button>
+
+        <button class="account-btn" id="accountBtn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span id="accountBtnLabel">Sign In</span>
+        </button>
+
+        <button class="cart-trigger" id="cartTriggerBtn" aria-label="Open shopping bag">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="hide-mobile">Bag</span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#home" class="mobile-link" data-nav="home">Home</a>
+      <a href="#shop" class="mobile-link" data-nav="shop">Shop Catalog</a>
+      <a href="#track" class="mobile-link" data-nav="track">Track Order</a>
+      <a href="#about" class="mobile-link" data-nav="about">About & Contact</a>
+      <a href="#admin" class="mobile-link" data-nav="admin">Admin Studio</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HOME VIEW ==================== -->
+    <section id="view-home" class="view active">
+      <div class="hero-wrap">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="hero-pill">
+              <span class="pulse-dot"></span>
+              Live Java Backend • Instant Inventory & Checkout
+            </div>
+            <h1>Curated Essentials.<br><span class="gradient-text">Effortless Flow.</span></h1>
+            <p class="hero-desc">
+              Discover Purchezo's collection of precision audio, breathable apparel, clean skincare, sculptural home objects, and everyday carry — crafted to elevate your daily rhythm.
+            </p>
+            <div class="hero-cta">
+              <button class="btn btn-primary btn-lg" data-nav="shop">Explore All Products</button>
+              <button class="btn btn-ghost btn-lg" data-nav="track">Track Your Order</button>
+            </div>
+            <div class="hero-metrics">
+              <div class="metric">
+                <strong id="metricProducts">30+</strong>
+                <span>Curated Products</span>
+              </div>
+              <div class="metric">
+                <strong>6</strong>
+                <span>Modern Categories</span>
+              </div>
+              <div class="metric">
+                <strong>4.8★</strong>
+                <span>Verified Avg Rating</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-showcase" id="heroShowcase">
+            <!-- Populated dynamically with featured spotlight item -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Categories Section -->
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Browse by Department</span>
+              <h2>Shop Six Curated Worlds</h2>
+            </div>
+            <button class="btn btn-outline" data-nav="shop">View Full Catalog →</button>
+          </div>
+          <div class="categories-grid" id="homeCategoriesGrid"></div>
+        </div>
+      </section>
+
+      <!-- Featured Products -->
+      <section class="section section-tinted">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Editor's Selection</span>
+              <h2>Trending & Bestsellers</h2>
+            </div>
+            <button class="btn btn-outline" data-nav="shop">Shop All →</button>
+          </div>
+          <div class="products-grid" id="homeFeaturedGrid"></div>
+        </div>
+      </section>
+
+      <!-- Promo Banner -->
+      <section class="section">
+        <div class="container">
+          <div class="promo-banner">
+            <div>
+              <span class="eyebrow light">Purchezo Flow Club</span>
+              <h2>Unlock up to 20% Off Your Order</h2>
+              <p>Apply <strong>WELCOME15</strong> on orders $75+ or <strong>PURCHEZO20</strong> on orders $180+ directly in your bag. Server-validated pricing, instant confirmation.</p>
+            </div>
+            <div class="promo-actions">
+              <button class="btn btn-white" data-copy-coupon="WELCOME15">Copy WELCOME15</button>
+              <button class="btn btn-lagoon-outline" data-copy-coupon="PURCHEZO20">Copy PURCHEZO20</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trust Features -->
+      <section class="section pt-0">
+        <div class="container trust-grid">
+          <div class="trust-card">
+            <div class="trust-icon">⚡</div>
+            <h3>Java REST Engine</h3>
+            <p>Real-time stock validation, server-side totals, and persistent JSON storage.</p>
+          </div>
+          <div class="trust-card">
+            <div class="trust-icon">🚚</div>
+            <h3>Complimentary Shipping</h3>
+            <p>Automatic free express delivery on every order of $100 or more.</p>
+          </div>
+          <div class="trust-card">
+            <div class="trust-icon">🛡️</div>
+            <h3>30-Day Flow Returns</h3>
+            <p>Try your essentials at home with effortless, no-questions-asked returns.</p>
+          </div>
+          <div class="trust-card">
+            <div class="trust-icon">💬</div>
+            <h3>Verified Reviews</h3>
+            <p>Read real feedback and post your own product ratings saved directly to the store.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== SHOP CATALOG VIEW ==================== -->
+    <section id="view-shop" class="view">
+      <div class="container section">
+        <div class="shop-header">
+          <div>
+            <span class="eyebrow">Purchezo Storefront</span>
+            <h1>Explore the Catalog</h1>
+          </div>
+          <div class="shop-search-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="shopSearchInput" placeholder="Search headphones, skincare, SKU, linen..." />
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="category-pills" id="shopCategoryPills"></div>
+
+          <div class="filter-controls">
+            <select id="shopPriceFilter" class="select-input" aria-label="Filter by price">
+              <option value="">All Prices</option>
+              <option value="0-60">Under $60</option>
+              <option value="60-120">$60 – $120</option>
+              <option value="120-9999">$120+</option>
+            </select>
+
+            <select id="shopSortSelect" class="select-input" aria-label="Sort products">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Highest Rated</option>
+              <option value="newest">Newest Arrivals</option>
+            </select>
+
+            <label class="toggle-chip">
+              <input type="checkbox" id="shopInStockOnly" />
+              <span>In Stock Only</span>
+            </label>
+
+            <label class="toggle-chip">
+              <input type="checkbox" id="shopWishlistOnly" />
+              <span>Wishlist Only</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="results-meta" id="shopResultsMeta">Loading products...</div>
+        <div class="products-grid" id="shopProductsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ORDER TRACKING VIEW ==================== -->
+    <section id="view-track" class="view">
+      <div class="container section">
+        <div class="track-shell">
+          <div class="section-head centered">
+            <div>
+              <span class="eyebrow">Live Fulfillment Lookup</span>
+              <h1>Track Your Purchezo Order</h1>
+              <p class="muted">Enter your Order ID (try <code>PRZ-1001</code> or <code>PRZ-1002</code>) to inspect live fulfillment status and receipt details.</p>
+            </div>
+          </div>
+
+          <form class="track-search-form" id="trackOrderForm">
+            <input type="text" id="trackOrderInput" placeholder="Enter Order ID (e.g. PRZ-1001)" required />
+            <button type="submit" class="btn btn-primary">Track Order</button>
+          </form>
+
+          <div id="trackOrderResult"></div>
+
+          <div id="myOrdersSection" class="my-orders-box" hidden>
+            <h3>Your Order History</h3>
+            <div id="myOrdersList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT & CONTACT VIEW ==================== -->
+    <section id="view-about" class="view">
+      <div class="container section">
+        <div class="about-grid">
+          <div class="about-story card">
+            <span class="eyebrow">Our Philosophy</span>
+            <h1>Designed for Calm, Built on Java</h1>
+            <p>
+              <strong>Purchezo</strong> ("Shop the Flow") brings together thoughtfully engineered tech, breathable textiles, botanical skincare, and tactile home objects into one cohesive digital flagship.
+            </p>
+            <p>
+              Every product view, cart quote, coupon validation, review rating, and order fulfillment step is powered live by a custom multi-threaded <strong>Java HTTP REST API</strong> with atomic inventory locking and persistent JSON storage.
+            </p>
+            <div class="about-highlights">
+              <div><strong>Zero-Friction Checkout</strong><span>Real-time stock guard & tax/shipping calculation</span></div>
+              <div><strong>Salted SHA-256 Auth</strong><span>Secure customer & admin bearer token sessions</span></div>
+              <div><strong>Always Transparent</strong><span>Live order tracking & verified buyer reviews</span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="eyebrow">Concierge Support</span>
+            <h2>Send Us a Message</h2>
+            <form id="contactForm" class="stack-form">
+              <div class="field">
+                <label for="contactName">Your Name</label>
+                <input id="contactName" type="text" required placeholder="Alex Mercer" />
+              </div>
+              <div class="field">
+                <label for="contactEmail">Email Address</label>
+                <input id="contactEmail" type="email" required placeholder="you@example.com" />
+              </div>
+              <div class="field">
+                <label for="contactSubject">Subject</label>
+                <input id="contactSubject" type="text" placeholder="Order question, wholesale, feedback..." />
+              </div>
+              <div class="field">
+                <label for="contactMessage">Message</label>
+                <textarea id="contactMessage" rows="4" required placeholder="How can we help your flow today?"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN STUDIO VIEW ==================== -->
+    <section id="view-admin" class="view">
+      <div class="container section">
+        <div id="adminGate" class="card admin-gate" hidden>
+          <h2>Administrator Access Required</h2>
+          <p class="muted">Sign in with an administrator account to manage Purchezo inventory, restock products, and update order fulfillment statuses.</p>
+          <div class="admin-gate-actions">
+            <button class="btn btn-primary" id="adminOpenLoginBtn">Sign In as Admin</button>
+            <button class="btn btn-outline" id="adminQuickDemoBtn">Quick Demo Admin Login</button>
+          </div>
+        </div>
+
+        <div id="adminDashboard" hidden>
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Purchezo Operations</span>
+              <h1>Admin Studio</h1>
+            </div>
+            <div class="admin-head-actions">
+              <button class="btn btn-primary" id="openNewProductModalBtn">+ Add Product</button>
+              <button class="btn btn-outline" id="refreshAdminBtn">Refresh Data</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="adminKpiGrid"></div>
+
+          <div class="admin-tabs">
+            <button class="tab-btn active" data-admin-tab="orders">Orders Management</button>
+            <button class="tab-btn" data-admin-tab="inventory">Product Inventory</button>
+          </div>
+
+          <div id="adminTabOrders" class="card table-card"></div>
+          <div id="adminTabInventory" class="card table-card" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand footer-brand">
+          <span class="brand-mark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+          </span>
+          <span>
+            <strong class="brand-title">Purchezo</strong>
+            <small class="brand-sub">Shop the Flow</small>
+          </span>
+        </div>
+        <p class="footer-note">Modern e-commerce storefront engineered with a Java HTTP REST backend and persistent JSON database.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a href="#shop" data-nav="shop" data-cat="Electronics">Electronics</a>
+        <a href="#shop" data-nav="shop" data-cat="Fashion">Fashion</a>
+        <a href="#shop" data-nav="shop" data-cat="Beauty">Beauty</a>
+        <a href="#shop" data-nav="shop" data-cat="Home">Home Living</a>
+      </div>
+      <div>
+        <h4>Customer Care</h4>
+        <a href="#track" data-nav="track">Track Order</a>
+        <a href="#about" data-nav="about">Contact Concierge</a>
+        <a href="#admin" data-nav="admin">Admin Studio</a>
+      </div>
+      <div>
+        <h4>Active Promos</h4>
+        <p class="muted small"><code>FLOW10</code> — 10% off any order</p>
+        <p class="muted small"><code>WELCOME15</code> — 15% off $75+</p>
+        <p class="muted small"><code>PURCHEZO20</code> — 20% off $180+</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Purchezo Commerce Inc. All rights reserved.</span>
+      <span id="serverHealthPill" class="health-pill">Checking backend...</span>
+    </div>
+  </footer>
+
+  <!-- ==================== SLIDE-OVER CART DRAWER ==================== -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Bag" hidden>
+    <div class="drawer-header">
+      <div>
+        <h3>Your Shopping Bag</h3>
+        <small id="drawerItemCount" class="muted">0 items</small>
+      </div>
+      <button class="icon-btn" id="closeCartBtn" aria-label="Close bag">✕</button>
+    </div>
+
+    <div class="free-ship-banner" id="freeShipBanner"></div>
+
+    <div class="drawer-body" id="cartItemsContainer"></div>
+
+    <div class="drawer-footer">
+      <div class="coupon-row">
+        <input type="text" id="cartCouponInput" placeholder="Promo code (e.g. FLOW10)" />
+        <button class="btn btn-outline btn-sm" id="applyCouponBtn">Apply</button>
+      </div>
+      <div class="coupon-feedback" id="couponFeedback"></div>
+
+      <div class="quote-lines" id="cartQuoteLines"></div>
+
+      <button class="btn btn-primary btn-block" id="proceedCheckoutBtn" disabled>Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- ==================== PRODUCT DETAIL MODAL ==================== -->
+  <div class="modal-backdrop" id="productModalBackdrop" hidden>
+    <div class="modal modal-lg" role="dialog" aria-modal="true">
+      <button class="modal-close" id="closeProductModalBtn" aria-label="Close">✕</button>
+      <div id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== CHECKOUT MODAL ==================== -->
+  <div class="modal-backdrop" id="checkoutModalBackdrop" hidden>
+    <div class="modal modal-lg" role="dialog" aria-modal="true">
+      <button class="modal-close" id="closeCheckoutModalBtn" aria-label="Close">✕</button>
+      <div id="checkoutModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== ACCOUNT / AUTH MODAL ==================== -->
+  <div class="modal-backdrop" id="authModalBackdrop" hidden>
+    <div class="modal modal-sm" role="dialog" aria-modal="true">
+      <button class="modal-close" id="closeAuthModalBtn" aria-label="Close">✕</button>
+      <div id="authModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN PRODUCT MODAL ==================== -->
+  <div class="modal-backdrop" id="adminProductBackdrop" hidden>
+    <div class="modal modal-md" role="dialog" aria-modal="true">
+      <button class="modal-close" id="closeAdminProductBtn" aria-label="Close">✕</button>
+      <div id="adminProductBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
